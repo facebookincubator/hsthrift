@@ -14,13 +14,17 @@
 #include <array>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 
 #include <gtest/gtest.h>
 
+#include <folly/executors/ThreadPoolExecutor.h>
+
 #include <thrift/lib/cpp/concurrency/ThreadManager.h>
-#include <thrift/lib/cpp2/server/ServerFlags.h>
+#include <thrift/lib/cpp2/server/ResourcePool.h>
+#include <thrift/lib/cpp2/server/ResourcePoolHandle.h>
 #include <thrift/lib/cpp2/server/ThriftServer.h>
 
 #include "cpp/HsStruct.h"
@@ -82,7 +86,8 @@ struct Observations {
   size_t workers = 0;
   uint16_t port = 0;
   std::array<size_t, N_PRIORITIES> poolSizes{};
-  bool priorityManager = false;
+  bool resourcePools = false;
+  bool perPriorityPools = false;
 };
 
 Observations& observations() {
@@ -115,6 +120,27 @@ void throwDuringStartup(ThriftServer&) {
   throw std::runtime_error(kStartupError);
 }
 
+// With ResourcePools, a PRIORITY thread manager type becomes one pool per
+// priority: NORMAL is the default async pool and the others are named after
+// their priority (see ThriftServer::ensureResourcePools).
+size_t resourcePoolThreads(const ThriftServer& server, PRIORITY priority) {
+  static constexpr std::array<const char*, N_PRIORITIES> kPoolNames = {
+      "HI", "H", "I", nullptr, "BE"};
+  const auto& poolSet = server.resourcePoolSet();
+  const auto handle = kPoolNames[priority] == nullptr
+      ? std::optional<apache::thrift::ResourcePoolHandle>(
+            apache::thrift::ResourcePoolHandle::defaultAsync())
+      : poolSet.findResourcePool(kPoolNames[priority]);
+  if (!handle.has_value()) {
+    return 0;
+  }
+  const auto executor = poolSet.resourcePool(*handle).executor();
+  const auto* pool = executor.has_value()
+      ? dynamic_cast<const folly::ThreadPoolExecutor*>(&executor->get())
+      : nullptr;
+  return pool != nullptr ? pool->numThreads() : 0;
+}
+
 [[noreturn]]
 void inspectConfigurationAndStop(ThriftServer& server) {
   auto& observed = observations();
@@ -122,14 +148,15 @@ void inspectConfigurationAndStop(ThriftServer& server) {
   observed.port = server.getPort();
   server.setupThreadManager();
 
-  auto manager = std::dynamic_pointer_cast<PriorityThreadManager>(
+  observed.resourcePools = server.resourcePoolEnabled();
+  const auto manager = std::dynamic_pointer_cast<PriorityThreadManager>(
       server.getThreadManager());
-  observed.priorityManager = manager != nullptr;
-  if (manager != nullptr) {
-    for (int priority = 0; priority < N_PRIORITIES; ++priority) {
-      observed.poolSizes[priority] =
-          manager->workerCount(static_cast<PRIORITY>(priority));
-    }
+  observed.perPriorityPools = observed.resourcePools || manager != nullptr;
+  for (int priority = 0; priority < N_PRIORITIES; ++priority) {
+    const auto p = static_cast<PRIORITY>(priority);
+    observed.poolSizes[priority] = observed.resourcePools
+        ? resourcePoolThreads(server, p)
+        : (manager != nullptr ? manager->workerCount(p) : 0);
   }
   throw std::runtime_error(kInspectionComplete);
 }
@@ -208,8 +235,6 @@ TEST(CppServerTest, BuildsMethodMetadataFromFfiArrays) {
 }
 
 TEST(CppServerTest, AppliesPartialPoolOverridesAndIgnoresInvalidPriorities) {
-  gflags::FlagSaver flagSaver;
-  FLAGS_thrift_disable_resource_pools = true;
   constexpr int kDesiredPort = 4312;
   constexpr int kWorkers = 6;
   const std::array<int, 4> overridePriorities{
@@ -222,7 +247,8 @@ TEST(CppServerTest, AppliesPartialPoolOverridesAndIgnoresInvalidPriorities) {
   expectedPoolSizes[apache::thrift::concurrency::HIGH] = 3;
   expectedPoolSizes[apache::thrift::concurrency::BEST_EFFORT] = 4;
   observations().poolSizes.fill(0);
-  observations().priorityManager = false;
+  observations().resourcePools = false;
+  observations().perPriorityPools = false;
 
   const auto result = createServer(
       kDesiredPort,
@@ -241,7 +267,8 @@ TEST(CppServerTest, AppliesPartialPoolOverridesAndIgnoresInvalidPriorities) {
   EXPECT_EQ(error->getStr(), kInspectionComplete);
   EXPECT_EQ(observations().port, kDesiredPort);
   EXPECT_EQ(observations().workers, kWorkers);
-  EXPECT_TRUE(observations().priorityManager);
+  EXPECT_TRUE(observations().resourcePools);
+  EXPECT_TRUE(observations().perPriorityPools);
   EXPECT_EQ(observations().poolSizes, expectedPoolSizes);
 }
 
