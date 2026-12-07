@@ -32,7 +32,8 @@ module Facebook.Thrift.Annotation.Thrift.Thrift.Types
         AllowReservedFilename(AllowReservedFilename),
         RuntimeAnnotation(RuntimeAnnotation),
         AllowLegacyTypedefUri(AllowLegacyTypedefUri),
-        AllowUnsafeOptionalCustomDefaultValue(AllowUnsafeOptionalCustomDefaultValue),
+        AllowUnsafeOptionalCustomDefaultValue(AllowUnsafeOptionalCustomDefaultValue,
+                                              allowUnsafeOptionalCustomDefaultValue_honor_deprecated_py3_custom_default),
         AllowUnsafeUnionFieldCustomDefaultValue(AllowUnsafeUnionFieldCustomDefaultValue),
         AllowUnsafeRequiredFieldQualifier(AllowUnsafeRequiredFieldQualifier),
         AllowLegacyMissingUris(AllowLegacyMissingUris),
@@ -932,46 +933,82 @@ instance Default.Default AllowLegacyTypedefUri where
 instance Hashable.Hashable AllowLegacyTypedefUri where
   hashWithSalt __salt AllowLegacyTypedefUri = __salt
 
-data AllowUnsafeOptionalCustomDefaultValue = AllowUnsafeOptionalCustomDefaultValue{}
-                                             deriving (Prelude.Eq, Prelude.Show, Prelude.Ord)
+newtype AllowUnsafeOptionalCustomDefaultValue = AllowUnsafeOptionalCustomDefaultValue{allowUnsafeOptionalCustomDefaultValue_honor_deprecated_py3_custom_default
+                                                                                      ::
+                                                                                      Prelude.Bool}
+                                                deriving (Prelude.Eq, Prelude.Show, Prelude.Ord)
 
 instance Aeson.ToJSON AllowUnsafeOptionalCustomDefaultValue where
-  toJSON AllowUnsafeOptionalCustomDefaultValue
-    = Aeson.object Prelude.mempty
+  toJSON
+    (AllowUnsafeOptionalCustomDefaultValue
+       __field__honor_deprecated_py3_custom_default)
+    = Aeson.object
+        ("honor_deprecated_py3_custom_default" .=
+           __field__honor_deprecated_py3_custom_default
+           : Prelude.mempty)
 
 instance Thrift.ThriftStruct AllowUnsafeOptionalCustomDefaultValue
          where
-  buildStruct _proxy AllowUnsafeOptionalCustomDefaultValue
-    = Thrift.genStruct _proxy []
+  buildStruct _proxy
+    (AllowUnsafeOptionalCustomDefaultValue
+       __field__honor_deprecated_py3_custom_default)
+    = Thrift.genStruct _proxy
+        (Thrift.genFieldBool _proxy "honor_deprecated_py3_custom_default" 1
+           0
+           __field__honor_deprecated_py3_custom_default
+           : [])
   parseStruct _proxy
     = ST.runSTT
         (do Prelude.return ()
+            __field__honor_deprecated_py3_custom_default <- ST.newSTRef
+                                                              Prelude.False
             let
               _parse _lastId
                 = do _fieldBegin <- Trans.lift
                                       (Thrift.parseFieldBegin _proxy _lastId _idMap)
                      case _fieldBegin of
                        Thrift.FieldBegin _type _id _bool -> do case _id of
+                                                                 1 | _type ==
+                                                                       Thrift.getBoolType _proxy
+                                                                     ->
+                                                                     do !_val <- Trans.lift
+                                                                                   (Thrift.parseBoolF
+                                                                                      _proxy
+                                                                                      _bool)
+                                                                        ST.writeSTRef
+                                                                          __field__honor_deprecated_py3_custom_default
+                                                                          _val
                                                                  _ -> Trans.lift
                                                                         (Thrift.parseSkip _proxy
                                                                            _type
                                                                            (Prelude.Just _bool))
                                                                _parse _id
-                       Thrift.FieldEnd -> do Prelude.pure
-                                               (AllowUnsafeOptionalCustomDefaultValue)
-              _idMap = HashMap.fromList []
+                       Thrift.FieldEnd -> do !__val__honor_deprecated_py3_custom_default <- ST.readSTRef
+                                                                                              __field__honor_deprecated_py3_custom_default
+                                             Prelude.pure
+                                               (AllowUnsafeOptionalCustomDefaultValue
+                                                  __val__honor_deprecated_py3_custom_default)
+              _idMap
+                = HashMap.fromList [("honor_deprecated_py3_custom_default", 1)]
             _parse 0)
 
 instance DeepSeq.NFData AllowUnsafeOptionalCustomDefaultValue where
-  rnf AllowUnsafeOptionalCustomDefaultValue = ()
+  rnf
+    (AllowUnsafeOptionalCustomDefaultValue
+       __field__honor_deprecated_py3_custom_default)
+    = DeepSeq.rnf __field__honor_deprecated_py3_custom_default
+        `Prelude.seq` ()
 
 instance Default.Default AllowUnsafeOptionalCustomDefaultValue
          where
-  def = AllowUnsafeOptionalCustomDefaultValue
+  def = AllowUnsafeOptionalCustomDefaultValue Prelude.False
 
 instance Hashable.Hashable AllowUnsafeOptionalCustomDefaultValue
          where
-  hashWithSalt __salt AllowUnsafeOptionalCustomDefaultValue = __salt
+  hashWithSalt __salt
+    (AllowUnsafeOptionalCustomDefaultValue
+       _honor_deprecated_py3_custom_default)
+    = Hashable.hashWithSalt __salt _honor_deprecated_py3_custom_default
 
 data AllowUnsafeUnionFieldCustomDefaultValue = AllowUnsafeUnionFieldCustomDefaultValue{}
                                                deriving (Prelude.Eq, Prelude.Show, Prelude.Ord)

@@ -1395,7 +1395,22 @@
                 "struct_type": "STRUCT"
             },
             {
-                "fields": [],
+                "fields": [
+                    {
+                        "default_value": {
+                            "literal": {
+                                "type": "bool",
+                                "value": false
+                            }
+                        },
+                        "id": 1,
+                        "name": "honor_deprecated_py3_custom_default",
+                        "requiredness": "default",
+                        "type": {
+                            "type": "bool"
+                        }
+                    }
+                ],
                 "name": "AllowUnsafeOptionalCustomDefaultValue",
                 "struct_type": "STRUCT"
             },

@@ -278,7 +278,24 @@
             "struct_type": "STRUCT"
         },
         {
-            "fields": [],
+            "fields": [
+                {
+                    "default_value": {
+                        "literal": {
+                            "type": "bool",
+                            "value": false
+                        }
+                    },
+                    "id": 1,
+                    "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 340, locStartCol = 11, locEndLine = 340, locEndCol = 46}",
+                    "name": "honor_deprecated_py3_custom_default",
+                    "requiredness": "default",
+                    "type": {
+                        "type": "bool"
+                    },
+                    "xref": []
+                }
+            ],
             "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 332, locStartCol = 1, locEndLine = 332, locEndCol = 7}",
             "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 332, locStartCol = 8, locEndLine = 332, locEndCol = 45}",
             "name": "AllowUnsafeOptionalCustomDefaultValue",
@@ -286,29 +303,29 @@
         },
         {
             "fields": [],
-            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 352, locStartCol = 1, locEndLine = 352, locEndCol = 7}",
-            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 352, locStartCol = 8, locEndLine = 352, locEndCol = 47}",
+            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 361, locStartCol = 1, locEndLine = 361, locEndCol = 7}",
+            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 361, locStartCol = 8, locEndLine = 361, locEndCol = 47}",
             "name": "AllowUnsafeUnionFieldCustomDefaultValue",
             "struct_type": "STRUCT"
         },
         {
             "fields": [],
-            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 368, locStartCol = 1, locEndLine = 368, locEndCol = 7}",
-            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 368, locStartCol = 8, locEndLine = 368, locEndCol = 41}",
+            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 377, locStartCol = 1, locEndLine = 377, locEndCol = 7}",
+            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 377, locStartCol = 8, locEndLine = 377, locEndCol = 41}",
             "name": "AllowUnsafeRequiredFieldQualifier",
             "struct_type": "STRUCT"
         },
         {
             "fields": [],
-            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 411, locStartCol = 1, locEndLine = 411, locEndCol = 7}",
-            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 411, locStartCol = 8, locEndLine = 411, locEndCol = 30}",
+            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 420, locStartCol = 1, locEndLine = 420, locEndCol = 7}",
+            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 420, locStartCol = 8, locEndLine = 420, locEndCol = 30}",
             "name": "AllowLegacyMissingUris",
             "struct_type": "STRUCT"
         },
         {
             "fields": [],
-            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 431, locStartCol = 1, locEndLine = 431, locEndCol = 7}",
-            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 431, locStartCol = 8, locEndLine = 431, locEndCol = 35}",
+            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 440, locStartCol = 1, locEndLine = 440, locEndCol = 7}",
+            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 440, locStartCol = 8, locEndLine = 440, locEndCol = 35}",
             "name": "AllowUnsafeNonSealedKeyType",
             "struct_type": "STRUCT"
         },
@@ -316,7 +333,7 @@
             "fields": [
                 {
                     "id": 1,
-                    "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 452, locStartCol = 13, locEndLine = 452, locEndCol = 20}",
+                    "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 461, locStartCol = 13, locEndLine = 461, locEndCol = 20}",
                     "name": "message",
                     "requiredness": "default",
                     "type": {
@@ -325,8 +342,8 @@
                     "xref": []
                 }
             ],
-            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 447, locStartCol = 1, locEndLine = 447, locEndCol = 7}",
-            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 447, locStartCol = 8, locEndLine = 447, locEndCol = 18}",
+            "loc_keyword": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 456, locStartCol = 1, locEndLine = 456, locEndCol = 7}",
+            "loc_name": "Loc {locFile = \"thrift/annotation/thrift.thrift\", locStartLine = 456, locStartCol = 8, locEndLine = 456, locEndCol = 18}",
             "name": "Deprecated",
             "struct_type": "STRUCT"
         }
