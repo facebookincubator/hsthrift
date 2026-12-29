@@ -208,6 +208,12 @@ test-suite channel
   main-is: ChannelTest.hs
   ghc-options: -main-is ChannelTest
 
+test-suite counter
+  import: fb-haskell, test-common
+  type: exitcode-stdio-1.0
+  main-is: CounterTest.hs
+  ghc-options: -main-is CounterTest -with-rtsopts=-K1M
+
 test-suite socket-channel
   import: fb-haskell, test-common
   type: exitcode-stdio-1.0

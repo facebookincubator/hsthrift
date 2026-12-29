@@ -94,17 +94,16 @@ bracketThrift_ = bracketR_
 tryThrift :: Exception e => ThriftM p c s a -> ThriftM p c s (Either e a)
 tryThrift m = (Right <$> m) `catchThrift` (pure . Left)
 
--- Seqeuence Counters ----------------------------------------------------------
+-- Sequence Counters -----------------------------------------------------------
 
 type Counter = IO Int32
 
+-- The server normally uses the request's sequence number, so it can discard
+-- millions of results. A lazy increment would retain a thunk for each one.
 newCounter :: IO Counter
 newCounter = do
   ref <- newIORef 0
-  return $ do
-    count <- readIORef ref
-    writeIORef ref (count + 1)
-    return count
+  return $ atomicModifyIORef' ref $ \count -> (count + 1, count)
 
 -- Subtyping of Services -------------------------------------------------------
 
